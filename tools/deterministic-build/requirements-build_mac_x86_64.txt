@@ -569,15 +569,15 @@ h11==0.16.0 \
     # via
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   httpcore2
-httpcore2==2.18.1 \
-    --hash=sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e \
-    --hash=sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
+httpcore2==2.18.3 \
+    --hash=sha256:2858fe01d639a391f488c05ae5b25bf1dbda68a61ae334ec39eada14c47a16b4 \
+    --hash=sha256:c954cda42cc5fc2b8ba7c1111135be79f063627b3b32e71c399c1b48b1d4dbc7
     # via
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   httpx2
-httpx2==2.18.1 \
-    --hash=sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372 \
-    --hash=sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6
+httpx2==2.18.3 \
+    --hash=sha256:8ea5f3a6ba1a0d6ad0f16d4de980a465e9bdeec9280d7c070489a83e08286c64 \
+    --hash=sha256:be9122026a4477fca06babfa5f6f328e8c65049b40b3bd8544cf2b9cf7d3c1a0
     # via
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   pbs-installer
@@ -758,9 +758,9 @@ platformdirs==4.16.0 \
     #   findpython
     #   poetry
     #   virtualenv
-poetry==2.5.3 \
-    --hash=sha256:63ef7b008e6a2372c5c1747bf3d5247df2320005dbefaa3c3fc82669e63ba497 \
-    --hash=sha256:8c8d5c7031bc1953d04b310152e72ad3ee2dae17bcc979a16dae4aecf38f2ee9
+poetry==2.5.4 \
+    --hash=sha256:1471f7045aeb59baf819f1e15e2303b6922463863555475eaa2d5beb84748559 \
+    --hash=sha256:67e8fabef22de00dfaaeed1f1dcabf90c6229f7d548ab03f2e818be64077c62f
     # via
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   -r tools/deterministic-build/requirements-build.in
@@ -783,9 +783,9 @@ pyproject-hooks==1.3.3 \
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   build
     #   poetry
-python-discovery==1.9.15 \
-    --hash=sha256:00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f \
-    --hash=sha256:8d15f34d9132be6d6c9aa3293f46a793341172c5f12aeefd591daa3adcc61d12
+python-discovery==1.9.16 \
+    --hash=sha256:9223903b3c5170eeeef83a545acdcb3ded286c1e6907a114b1d6d7d60b48156a \
+    --hash=sha256:e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f
     # via
     #   -c tools/deterministic-build/.locked-build-constraints.txt
     #   virtualenv
