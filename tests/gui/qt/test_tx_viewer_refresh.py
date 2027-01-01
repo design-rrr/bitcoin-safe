@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -41,7 +41,7 @@ def test_psbt_viewer_only_updates_tab_properties_on_chain_height() -> None:
     psbt_status = TxStatus(
         tx=None,
         chain_position=None,
-        height=0,
+        get_height=lambda: 0,
         fallback_confirmation_status=TxConfirmationStatus.PSBT,
     )
     viewer = Mock()
@@ -70,12 +70,13 @@ def test_edit_selects_matching_wallet_or_first_open_wallet(
     viewer._infos_for_edit_or_rbf.return_value = ("txid", matched_wallet if matched else None, None, infos)
     status_from_wallet = Mock(return_value=Mock())
     edit_tx = Mock()
-    selected_wallet = matched_wallet if matched else first_wallet
-    monkeypatch.setattr(selected_wallet, "get_tx_status", status_from_wallet, raising=False)
+    monkeypatch.setattr("bitcoin_safe.gui.qt.ui_tx.ui_tx_viewer.TxStatus.from_wallet", status_from_wallet)
     monkeypatch.setattr("bitcoin_safe.gui.qt.ui_tx.ui_tx_viewer.TxTools.edit_tx", edit_tx)
 
     UITx_Viewer.edit(viewer)
 
-    status_from_wallet.assert_called_once_with("txid")
+    status_from_wallet.assert_called_once_with(
+        txid="txid", wallet=matched_wallet if matched else first_wallet
+    )
     assert infos.main_wallet_id == (None if matched else "first")
     assert edit_tx.call_args.kwargs["txinfos"] is infos

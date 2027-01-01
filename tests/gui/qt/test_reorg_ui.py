@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -47,6 +47,7 @@ from bitcoin_safe.gui.qt.main import MainWindow
 from bitcoin_safe.gui.qt.qt_wallet import QTWallet
 from bitcoin_safe.gui.qt.ui_tx.ui_tx_viewer import UITx_Viewer
 from bitcoin_safe.gui.qt.util import sort_id_to_icon, svg_tools
+from bitcoin_safe.wallet import TxStatus
 
 from ...faucet import Faucet
 from ...helpers import TestConfig
@@ -128,7 +129,7 @@ def _icon_matches(actual: QIcon, expected: QIcon) -> bool:
 
 def _expected_tx_icon(qt_wallet: QTWallet, txid: str) -> QIcon:
     """Return the expected icon for txid based on current wallet status."""
-    tx_status = qt_wallet.wallet.get_tx_status(txid)
+    tx_status = TxStatus.from_wallet(txid, qt_wallet.wallet)
     return svg_tools.get_QIcon(sort_id_to_icon(tx_status.sort_id()))
 
 
@@ -137,12 +138,12 @@ def _wait_for_unconfirmed_history_status(qt_wallet: QTWallet, qtbot: QtBot, txid
 
     def condition() -> bool:
         _sync_wallet_and_refresh_ui(qt_wallet=qt_wallet, qtbot=qtbot)
-        tx_status = qt_wallet.wallet.get_tx_status(txid)
+        tx_status = TxStatus.from_wallet(txid, qt_wallet.wallet)
         return tx_status.is_unconfirmed() and tx_status.is_in_mempool()
 
     qtbot.waitUntil(condition, timeout=180_000)
     status_item = _history_status_item(qt_wallet=qt_wallet, txid=txid)
-    tx_status = qt_wallet.wallet.get_tx_status(txid)
+    tx_status = TxStatus.from_wallet(txid, qt_wallet.wallet)
     assert tx_status.is_unconfirmed()
     assert not status_item.icon().isNull()
     assert status_item.toolTip() == qt_wallet.history_list.tr("Waiting to be included in a block")
@@ -187,7 +188,7 @@ def _wait_for_non_confirmed_tx_status(qt_wallet: QTWallet, qtbot: QtBot, txid: s
     deadline = time.time() + (timeout_ms / 1000)
     while time.time() < deadline:
         _sync_wallet_and_refresh_ui(qt_wallet=qt_wallet, qtbot=qtbot)
-        if not qt_wallet.wallet.get_tx_status(txid).is_confirmed():
+        if not TxStatus.from_wallet(txid, qt_wallet.wallet).is_confirmed():
             return True
     return False
 
@@ -528,7 +529,7 @@ def test_reorged_out_tx_stays_unconfirmed_in_history(
             if backend == "fulcrum":
                 logger.info("Backend is fulcrum; waiting for explicit mempool-unconfirmed UI state")
                 _wait_for_unconfirmed_history_status(qt_wallet=qt_wallet, qtbot=qtbot, txid=txid_a)
-                tx_status = qt_wallet.wallet.get_tx_status(txid_a)
+                tx_status = TxStatus.from_wallet(txid_a, qt_wallet.wallet)
                 logger.debug(
                     "Fulcrum tx status: confirmed=%s unconfirmed=%s in_mempool=%s local=%s",
                     tx_status.is_confirmed(),

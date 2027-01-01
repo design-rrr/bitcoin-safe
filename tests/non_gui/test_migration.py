@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2024-2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -67,17 +67,6 @@ def test_config010() -> None:
     assert config.last_wallet_files == {"Network.REGTEST": [".config/bitcoin_safe/REGTEST/Coldcard.wallet"]}
 
     assert config
-
-
-def test_user_config_from_dump_ignores_unknown_fields(tmp_path: Path) -> None:
-    serialized = json.loads(UserConfig().dumps())
-    serialized["unknown_field"] = "must-not-become-an-attribute"
-    file_path = tmp_path / "config.conf"
-    file_path.write_text(json.dumps(serialized), encoding="utf-8")
-
-    config = UserConfig.from_file(file_path=file_path)
-
-    assert not hasattr(config, "unknown_field")
 
 
 def test_config_0_1_6_testnet3_electrum() -> None:

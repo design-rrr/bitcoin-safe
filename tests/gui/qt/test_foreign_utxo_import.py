@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -105,7 +105,7 @@ def test_unsigned_size_fee_bound_warnings(qtbot: QtBot) -> None:
 
     network = bdk.Network.REGTEST
     info = FeeInfo(400_000, 100, False, True, vsize_is_lower_bound=True)
-    status = TxStatus(None, None, 0, TxConfirmationStatus.PSBT)
+    status = TxStatus(None, None, lambda: 0, TxConfirmationStatus.PSBT)
     ratio_bar = FeeWarningBar(network, "BTC")
     rate_bar = FeeRateWarningBar(network)
     qtbot.addWidget(ratio_bar)

@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2025-2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -79,7 +79,7 @@ def test_txstatus_states():
     confirmed_status = TxStatus(
         tx=None,
         chain_position=confirmed_cp,
-        height=10,
+        get_height=lambda: 10,
     )
     assert confirmed_status.is_confirmed()
     assert confirmed_status.confirmations() == 6
@@ -91,7 +91,7 @@ def test_txstatus_states():
     unconfirmed_status = TxStatus(
         tx=None,
         chain_position=unconfirmed_cp,
-        height=0,
+        get_height=lambda: 0,
     )
     assert unconfirmed_status.is_unconfirmed()
     assert unconfirmed_status.confirmations() == 0
@@ -103,7 +103,7 @@ def test_txstatus_states():
     local_status = TxStatus(
         tx=None,
         chain_position=local_cp,
-        height=0,
+        get_height=lambda: 0,
     )
     assert local_status.is_local()
     assert local_status.can_do_initial_broadcast()

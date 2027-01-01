@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2023-2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -667,7 +667,7 @@ class HistList(MyTreeView[str]):
             if categories_without_default
             else (categories[0] if categories else "")
         )
-        status = wallet.get_tx_status(tx.txid)
+        status = TxStatus.from_wallet(tx.txid, wallet)
 
         fee_info = FeeInfo.from_txdetails(tx)
         fee_rate = fee_info.fee_rate() if fee_info else MIN_RELAY_FEE
@@ -797,7 +797,7 @@ class HistList(MyTreeView[str]):
 
             wallet = self.get_wallet(txid=txid)
             if wallet and (tx_details := wallet.get_tx(txid)):
-                tx_status = wallet.get_tx_status(txid)
+                tx_status = TxStatus.from_wallet(txid, wallet)
                 menu.addSeparator()
                 if TxTools.can_cancel(tx_status=tx_status):
                     menu.add_action(

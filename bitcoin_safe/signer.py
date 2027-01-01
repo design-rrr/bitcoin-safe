@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2023-2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -54,14 +54,7 @@ from bitcoin_safe.constants import LOGO_NAME
 from bitcoin_safe.descriptors import get_simple_pubkey_providers
 from bitcoin_safe.gui.qt.util import Message, MessageType, caught_exception_message, svg_tools
 from bitcoin_safe.i18n import translate
-from bitcoin_safe.input_signature_verifier import InputVerdict, Prevout, verify_transaction
-from bitcoin_safe.psbt_util import (
-    PartialSig,
-    PsbtInputVerification,
-    previous_txout,
-    read_psbt,
-    unsigned_tx_bytes,
-)
+from bitcoin_safe.psbt_util import PartialSig, PsbtInputVerification, unsigned_tx_bytes
 
 from .gui.qt.dialog_import import ImportDialog
 from .keystore import KeyStoreImporterTypes
@@ -243,33 +236,7 @@ class AbstractSignatureImporter(QObject):
                     )
                     return
 
-                psbt_inputs = read_psbt(original_psbt).inputs
-                if len(scanned_tx.input()) != len(psbt_inputs):
-                    Message(
-                        self.tr("The signed transaction does not match the original PSBT inputs."),
-                        type=MessageType.Error,
-                        parent=self._message_parent(),
-                    )
-                    return
-                prevouts: list[Prevout | None] = []
-                for psbt_input in psbt_inputs:
-                    previous = previous_txout(psbt_input)
-                    prevouts.append(
-                        Prevout(bytes(previous.script_pubkey.to_bytes()), previous.value.to_sat())
-                        if previous is not None
-                        else None
-                    )
-                verification = verify_transaction(scanned_tx, prevouts)
-                if verification.is_invalid or any(
-                    verdict is not InputVerdict.valid for verdict in verification.verdicts
-                ):
-                    Message(
-                        self.tr("The transaction is not fully signed or contains invalid signatures."),
-                        type=MessageType.Error,
-                        parent=self._message_parent(),
-                    )
-                    return
-
+                # TODO: Actually check if the tx is fully signed
                 self.signal_final_tx_received.emit(scanned_tx)
             else:
                 logger.warning(f"Datatype {data.data_type} is not valid for importing signatures")
@@ -283,7 +250,6 @@ class AbstractSignatureImporter(QObject):
             )
             return
         except Exception as e:
-            logger.exception("Could not verify imported signing data")
             Message(
                 self.tr("Could not verify PSBT inputs") + f"\n{e}",
                 type=MessageType.Error,

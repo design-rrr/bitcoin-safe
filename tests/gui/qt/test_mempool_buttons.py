@@ -1,6 +1,6 @@
 #
 # Bitcoin-Safe
-# Copyright (C) 2026 Andreas Griffin
+# Copyright (C) 2026-2027 Andreas Griffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of version 3 of the GNU General Public License as
@@ -67,7 +67,7 @@ def test_fee_column_highlights_a_displayed_block(qtbot: QtBot, fee_rate: float, 
     buttons = MempoolButtons(
         mempool_manager=manager,
         decimal_precision=1,
-        tx_status=TxStatus(None, None, 0, TxConfirmationStatus.DRAFT),
+        tx_status=TxStatus(None, None, lambda: 0, TxConfirmationStatus.DRAFT),
         wallet_functions=WalletFunctions(signals),
         fee_rate=fee_rate,
     )
@@ -97,7 +97,7 @@ def test_fee_column_highlights_when_few_estimates_are_available(qtbot: QtBot, bl
     buttons = MempoolButtons(
         mempool_manager=manager,
         decimal_precision=1,
-        tx_status=TxStatus(None, None, 0, TxConfirmationStatus.DRAFT),
+        tx_status=TxStatus(None, None, lambda: 0, TxConfirmationStatus.DRAFT),
         wallet_functions=WalletFunctions(signals),
         fee_rate=0.5,
     )
